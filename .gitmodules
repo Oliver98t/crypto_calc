@@ -1,0 +1,6 @@
+[submodule "crypto_calc_backend"]
+	path = crypto_calc_backend
+	url = https://github.com/Oliver98t/crypto_calc_backend.git
+[submodule "crypto_calc_frontend"]
+	path = crypto_calc_frontend
+	url = https://github.com/Oliver98t/crypto_calc_frontend.git
