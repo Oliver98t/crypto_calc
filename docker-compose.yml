@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16
+    container_name: crypto_calc_db
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=oli98
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=postgres
+    ports:
+      - "5432:5432"
+    networks:
+      - crypto_calc_network
+  crypto_calc_backend:
+    build: ./crypto_calc_backend
+    container_name: crypto_calc_backend
+    restart: always
+    stdin_open: true
+    tty: true
+    ports:
+      - "8000:8000"
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=oli98
+      - DB_PASSWORD=password
+      - DB_NAME=postgres
+    depends_on:
+      - db
+    volumes:
+      - ./crypto_calc_backend:/app
+    networks:
+      - crypto_calc_network
+  crypto_calc_frontend:
+    build: ./crypto_calc_frontend
+    container_name: crypto_calc_frontend
+    restart: always
+    stdin_open: true
+    tty: true
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - crypto_calc_backend
+    volumes:
+      - ./crypto_calc_frontend:/app
+      - /app/node_modules
+    networks:
+      - crypto_calc_network
+
+volumes:
+  postgres_data:
+
+networks:
+  crypto_calc_network:
+    driver: bridge
