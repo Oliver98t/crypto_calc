@@ -2,6 +2,10 @@
 
 A full-stack cryptocurrency calculator application built with Django REST API backend, React/Node.js frontend, and Nginx reverse proxy in a containerized microservices architecture.
 
+## Demo
+
+https://github.com/user-attachments/assets/fceefa6f-57fe-42a4-9c2e-3d65da98ced8
+
 ## Architecture
 
 This project consists of three main services:
