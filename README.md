@@ -138,23 +138,6 @@ docker compose logs [service-name]
 docker compose logs crypto_calc_backend  # Django logs
 ```
 
-### Individual Service Development
-```bash
-# Django backend only
-cd crypto_calc_backend
-pip install -r requirements.txt
-python manage.py runserver 0.0.0.0:8000
-
-# Frontend only
-cd crypto_calc_frontend
-npm install
-npm run dev
-
-# Access nginx configuration
-docker compose exec nginx nginx -t  # Test config
-docker compose exec nginx nginx -s reload  # Reload config
-```
-
 ## API Routing
 
 The Nginx reverse proxy handles request routing:
@@ -162,15 +145,6 @@ The Nginx reverse proxy handles request routing:
 - **Frontend requests** (`/`) → `crypto_calc_frontend:5173`
 - **Django API requests** (`/api/`) → `crypto_calc_backend:8000`
 - **Django Admin** (`/api/admin/`) → `crypto_calc_backend:8000/admin/`
-
-## Django API Endpoints
-
-The Django REST Framework provides the following API structure:
-
-- `GET /api/` - API root and documentation
-- `GET /api/crypto/` - Cryptocurrency data endpoints
-- `POST /api/calculate/` - Calculate cryptocurrency values
-- `GET /api/admin/` - Django admin interface (if enabled)
 
 ## Configuration
 
@@ -229,16 +203,3 @@ docker compose exec crypto_calc_backend python manage.py shell
 # Check Django settings
 docker compose exec crypto_calc_backend python manage.py diffsettings
 ```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes (Django models, views, frontend components)
-4. Run Django tests: `python manage.py test`
-5. Test with `docker compose up --build`
-6. Submit a pull request
-
-## License
-
-[Add your license information here]
