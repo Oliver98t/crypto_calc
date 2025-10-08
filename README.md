@@ -56,7 +56,7 @@ This project consists of three main services:
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/Oliver98t/crypto_calc.git
 cd crypto_calc
 ```
 
